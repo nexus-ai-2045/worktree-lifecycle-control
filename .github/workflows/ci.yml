@@ -17,7 +17,7 @@ permissions:
 env:
   # repo-preflight 上流の検査ロジック正本（コピーしない）。SHA 固定 + checkout 後に照合。
   # （仮）新しい repo-preflight の承認済み 40桁 SHA に置き換える。public-privacy-preflight.yml と同じ値。
-  REPO_PREFLIGHT_SHA: fe2e90f91615a5e5ed3f9b2b497c99f5786e5847
+  REPO_PREFLIGHT_SHA: 62ef4e47ad60af2a73485da169bbe4f349c742a2
 
 jobs:
   test:
@@ -31,7 +31,7 @@ jobs:
       PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
           cache: pip
@@ -92,7 +92,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.11"
 

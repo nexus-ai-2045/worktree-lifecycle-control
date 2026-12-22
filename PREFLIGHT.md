@@ -61,4 +61,4 @@ CI green や `readiness_scan` の部分 pass は、追加の公開操作を許�
 
 ## base-guardの廃止
 
-base-guardの独立ワークフローは廃止しました。共通preflightの固定参照は、廃止後の統合コミット fe2e90f91615a5e5ed3f9b2b497c99f5786e5847 へ揃えます。必須チェックは all-green、最新baseへの追従は有効とします。名義・秘密情報・製品テストの検査結果を確認してマージします。
+base-guardの独立ワークフローは廃止しました。共通preflightの固定参照は、廃止後の統合コミット 62ef4e47ad60af2a73485da169bbe4f349c742a2 へ揃えます。必須チェックは all-green、最新baseへの追従は有効とします。名義・秘密情報・製品テストの検査結果を確認してマージします。
