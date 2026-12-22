@@ -2,6 +2,8 @@
 
 # 公開範囲とレビュー状態
 
+> 2026-12-22 から、このリポジトリでは repo-preflight と AI Ratchet Gate を使っていません。以下は当時の記録です。
+
 このリポジトリは、Git worktree のライフサイクルを read-only で棚卸しし、cleanup readiness を fail-closed に判定するローカル制御ツールです。
 
 ## 現在の公開状態
@@ -33,22 +35,9 @@
 
 履歴 rewrite はしない。過去 commit には個人ホームを模した test fixture と、一般化前の dogfood 数字が残る。現在 tree からは外してある。
 
-## 開発保証ゲート（CI）
+## CI の検査
 
-検査ロジックは本リポジトリへコピーしない。上流を CI から直接呼ぶ。
-
-| 契約 | 上流 | 設定 | CI での扱い |
-|---|---|---|---|
-| 文書・実装の宣言整合 | `nexus-ai-2045/repo-preflight`（pin SHA） | `.repo-preflight-consistency.json`（`shadow`） | `consistency_gate` + `readiness_scan`。shadow 所見は止めない。`tool_error` は fail-closed |
-| tracked ∧ ignored の新規悪化 | `nexus-ai-2045/ai-ratchet-gate` v0.2.0（wheel + SHA-256） | `.ai-ratchet-gate/baseline.txt` | 既存分は grandfather。baseline に無い新規だけ deny |
-
-古い `.repo-preflight.json` は preferences 用途の旧名だったため、整合契約は `.repo-preflight-consistency.json` へ canonicalize し、旧ファイルは残さない。`engineering-brain` は CI に埋め込まない。
-
-`workflow_dispatch` で BASE と HEAD が同一（空 diff）のときは、差分検査を緑にしない（fail-closed）。
-
-ただし HEAD に親が無い初回コミットでは、比較元が HEAD 自身になる。このときは空ツリーを比較元にして全ファイルを検査する（新しいリポの最初の push や、1コミットだけの `main` での dispatch）。
-
-repo-preflight の pin SHA は、`main` に入っている commit にする。PR ブランチの SHA は squash merge と枝削除のあと clone から取れなくなり、CI が `unable to read tree` で止まる。
+`ci.yml` が `pull_request`、`push`、毎週の定期実行、`workflow_dispatch` で、JSON Schema の検証、compile、pytest を ubuntu と windows で回します。必須チェック `all-green` は、これが全部成功した時だけ成功します。
 
 ## 停止線
 
