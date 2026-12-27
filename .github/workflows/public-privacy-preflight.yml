@@ -13,7 +13,7 @@ permissions:
   contents: read
 jobs:
   preflight:
-    uses: nexus-ai-2045/repo-preflight/.github/workflows/preflight-gate.yml@62ef4e47ad60af2a73485da169bbe4f349c742a2
+    uses: nexus-ai-2045/repo-preflight/.github/workflows/preflight-gate.yml@bc2073f91d44d55e8e8a99607521c94290721993
     with:
       preflight-ref: 62ef4e47ad60af2a73485da169bbe4f349c742a2
       baseline: .repo-preflight/ratchet-baseline.json
