@@ -17,7 +17,7 @@ permissions:
 env:
   # repo-preflight 上流の検査ロジック正本（コピーしない）。SHA 固定 + checkout 後に照合。
   # （仮）新しい repo-preflight の承認済み 40桁 SHA に置き換える。public-privacy-preflight.yml と同じ値。
-  REPO_PREFLIGHT_SHA: 62ef4e47ad60af2a73485da169bbe4f349c742a2
+  REPO_PREFLIGHT_SHA: bc2073f91d44d55e8e8a99607521c94290721993
 
 jobs:
   test:
