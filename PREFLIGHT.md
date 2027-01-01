@@ -46,6 +46,8 @@
 
 `workflow_dispatch` で BASE と HEAD が同一（空 diff）のときは、差分検査を緑にしない（fail-closed）。
 
+自動検査の job は30分で打ち切る（`timeout-minutes: 30`）。処理が止まっても、既定の6時間まで動き続けない。
+
 ただし HEAD に親が無い初回コミットでは、比較元が HEAD 自身になる。このときは空ツリーを比較元にして全ファイルを検査する（新しいリポの最初の push や、1コミットだけの `main` での dispatch）。
 
 repo-preflight の pin SHA は、`main` に入っている commit にする。PR ブランチの SHA は squash merge と枝削除のあと clone から取れなくなり、CI が `unable to read tree` で止まる。
