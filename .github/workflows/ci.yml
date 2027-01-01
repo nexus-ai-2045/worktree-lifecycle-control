@@ -26,6 +26,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     env:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: utf-8
@@ -81,6 +82,7 @@ jobs:
   # 本流と同じ開発保証。検査ロジックは上流のまま。engineering-brain は埋め込まない。
   repository-guarantees:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: utf-8
