@@ -39,6 +39,8 @@
 
 `ci.yml` が `pull_request`、`push`、毎週の定期実行、`workflow_dispatch` で、JSON Schema の検証、compile、pytest を ubuntu と windows で回します。必須チェック `all-green` は、これが全部成功した時だけ成功します。
 
+自動検査の job は30分で打ち切る（`timeout-minutes: 30`）。処理が止まっても、既定の6時間まで動き続けない。
+
 ## 停止線
 
 CI green や `readiness_scan` の部分 pass は、追加の公開操作を許可しません。visibility 変更、release、告知の前に次が要ります。
@@ -50,4 +52,4 @@ CI green や `readiness_scan` の部分 pass は、追加の公開操作を許�
 
 ## base-guardの廃止
 
-base-guardの独立ワークフローは廃止しました。共通preflightの固定参照は、廃止後の統合コミット fe2e90f91615a5e5ed3f9b2b497c99f5786e5847 へ揃えます。必須チェックは all-green、最新baseへの追従は有効とします。名義・秘密情報・製品テストの検査結果を確認してマージします。
+base-guardの独立ワークフローは廃止しました。共通preflightの固定参照は、廃止後の統合コミット bc2073f91d44d55e8e8a99607521c94290721993 へ揃えます。必須チェックは all-green、最新baseへの追従は有効とします。名義・秘密情報・製品テストの検査結果を確認してマージします。
